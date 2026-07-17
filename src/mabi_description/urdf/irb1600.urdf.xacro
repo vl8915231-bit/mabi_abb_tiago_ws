@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <material name="abb_orange">
+    <color rgba="1.0 0.42 0.0 1.0"/>
+  </material>
+  <material name="abb_dark">
+    <color rgba="0.08 0.08 0.08 1.0"/>
+  </material>
+
+  <xacro:macro name="abb_mesh_link" params="name mass xyz ixx iyy izz visual collision material:=abb_orange">
+    <link name="${name}">
+      <inertial>
+        <mass value="${mass}"/>
+        <origin xyz="${xyz}" rpy="0 0 0"/>
+        <inertia ixx="${ixx}" ixy="0" ixz="0" iyy="${iyy}" iyz="0" izz="${izz}"/>
+      </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="package://mabi_description/meshes/abb/${visual}"/>
+        </geometry>
+        <material name="${material}"/>
+      </visual>
+      <collision>
+        <geometry>
+          <mesh filename="package://mabi_description/meshes/abb/${collision}"/>
+        </geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="abb_irb1600_6_12">
+    <xacro:abb_mesh_link name="IRB1600_base" mass="42.0" xyz="0 0 0.18" ixx="1.2" iyy="1.2" izz="1.0"
+      visual="irb1600/visual/base_link.stl" collision="irb1600/collision/base_link.stl"/>
+    <xacro:abb_mesh_link name="link_1" mass="24.0" xyz="0.07 0 0.24" ixx="0.75" iyy="0.75" izz="0.42"
+      visual="irb1600/visual/link_1.stl" collision="irb1600/collision/link_1.stl"/>
+    <xacro:abb_mesh_link name="link_2" mass="18.0" xyz="0.0 0 0.25" ixx="0.62" iyy="0.58" izz="0.28"
+      visual="irb1600_6_12/visual/link_2.stl" collision="irb1600_6_12/collision/link_2.stl"/>
+    <xacro:abb_mesh_link name="link_3" mass="11.0" xyz="0.16 0 0.05" ixx="0.18" iyy="0.26" izz="0.22"
+      visual="irb1600/visual/link_3.stl" collision="irb1600/collision/link_3.stl"/>
+    <xacro:abb_mesh_link name="link_4" mass="4.5" xyz="0.16 0 0.0" ixx="0.03" iyy="0.08" izz="0.08"
+      visual="irb1600/visual/link_4.stl" collision="irb1600/collision/link_4.stl"/>
+    <xacro:abb_mesh_link name="link_5" mass="2.0" xyz="0.05 0 0.0" ixx="0.008" iyy="0.012" izz="0.012"
+      visual="irb1600/visual/link_5.stl" collision="irb1600/collision/link_5.stl"/>
+    <xacro:abb_mesh_link name="link_6" mass="0.8" xyz="0.02 0 0.0" ixx="0.0015" iyy="0.003" izz="0.003"
+      visual="irb1600/visual/link_6.stl" collision="irb1600/collision/link_6.stl"/>
+
+    <joint name="joint_1" type="revolute">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <parent link="IRB1600_base"/>
+      <child link="link_1"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-3.14159265359" upper="3.14159265359" effort="1000" velocity="2.618"/>
+      <dynamics damping="8.0" friction="0.5"/>
+    </joint>
+    <joint name="joint_2" type="revolute">
+      <origin xyz="0.15 0 0.4865" rpy="0 0 0"/>
+      <parent link="link_1"/>
+      <child link="link_2"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-1.0995" upper="1.9198" effort="1000" velocity="2.7925"/>
+      <dynamics damping="8.0" friction="0.5"/>
+    </joint>
+    <joint name="joint_3" type="revolute">
+      <origin xyz="0 0 0.475" rpy="0 0 0"/>
+      <parent link="link_2"/>
+      <child link="link_3"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-4.1015" upper="0.9599" effort="1000" velocity="2.9670"/>
+      <dynamics damping="8.0" friction="0.5"/>
+    </joint>
+    <joint name="joint_4" type="revolute">
+      <origin xyz="0.300 0 0" rpy="0 0 0"/>
+      <parent link="link_3"/>
+      <child link="link_4"/>
+      <axis xyz="1 0 0"/>
+      <limit lower="-3.4906" upper="3.4906" effort="1000" velocity="5.5850"/>
+      <dynamics damping="8.0" friction="0.5"/>
+    </joint>
+    <joint name="joint_5" type="revolute">
+      <origin xyz="0.300 0 0" rpy="0 0 0"/>
+      <parent link="link_4"/>
+      <child link="link_5"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-2.0071" upper="2.0071" effort="1000" velocity="6.9813"/>
+      <dynamics damping="8.0" friction="0.5"/>
+    </joint>
+    <joint name="joint_6" type="revolute">
+      <origin xyz="0.065 0 0" rpy="0 0 0"/>
+      <parent link="link_5"/>
+      <child link="link_6"/>
+      <axis xyz="1 0 0"/>
+      <limit lower="-6.9813" upper="6.9813" effort="1000" velocity="7.854"/>
+      <dynamics damping="8.0" friction="0.5"/>
+    </joint>
+
+    <link name="flange"/>
+    <joint name="joint_6_flange" type="fixed">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <parent link="link_6"/>
+      <child link="flange"/>
+    </joint>
+    <link name="tool0"/>
+    <joint name="flange_tool0" type="fixed">
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0"/>
+      <parent link="flange"/>
+      <child link="tool0"/>
+    </joint>
+  </xacro:macro>
+</robot>

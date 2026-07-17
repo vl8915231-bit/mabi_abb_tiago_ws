@@ -4,8 +4,8 @@ wheel_model:
   default_value: 'moog'
 arm_type:
   description: 'Arm type'
-  choices: ['tiago-arm', 'no-arm']
-  default_value: 'tiago-arm'
+  choices: ['tiago-arm', 'mabi-abb', 'no-arm']
+  default_value: 'mabi-abb'
 arm_motor_model:
   description: 'Arm motor model'
   choices: ['parker', 'ilm']
@@ -21,11 +21,11 @@ wrist_model:
 end_effector:
   description: 'End effector model'
   choices: ['pal-gripper', 'pal-hey5', 'custom', 'no-end-effector', 'robotiq-2f-85','robotiq-2f-140']
-  default_value: 'pal-gripper'
+  default_value: 'no-end-effector'
 ft_sensor:
   description: 'FT sensor model'
   choices: ['schunk-ft', 'no-ft-sensor']
-  default_value: 'schunk-ft'
+  default_value: 'no-ft-sensor'
 has_screen:
   description: 'Has screen at torso'
   choices: ['False', 'True']
@@ -37,7 +37,7 @@ base_type:
 camera_model:
   description: 'Head camera model'
   choices: ['orbbec-astra', 'orbbec-astra-pro', 'asus-xtion', 'no-camera']
-  default_value: 'orbbec-astra'
+  default_value: 'no-camera'
 calibration_tool:
   description: 'Set to True to include the calibration tool on the gripper'
   choices: ['False', 'True']

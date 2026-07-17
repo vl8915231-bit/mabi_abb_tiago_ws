@@ -49,9 +49,10 @@
     <!-- Base -->
     <link name="${name}_link">
       <inertial>
-        <origin xyz="-0.00000106 0.00000109 0.0000387" rpy="0 0 0"/>
-        <mass value="28.26649"/>
-        <inertia ixx="0.465408937" ixy="0.002160024" ixz="-0.001760255" iyy="0.483193291" iyz="-0.000655952" izz="0.550939703"/>
+        <!-- 中文备注：为承载 ABB IRB1600 调高底盘主体质量，并将惯性中心略微下移以降低重心。 -->
+        <origin xyz="0.0 0.0 -0.020" rpy="0 0 0"/>
+        <mass value="80.0"/>
+        <inertia ixx="1.53" ixy="0.0" ixz="0.0" iyy="1.60" iyz="0.0" izz="1.96"/>
       </inertial>
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0" />

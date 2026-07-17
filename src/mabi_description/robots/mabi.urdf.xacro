@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="mabi">
+  <xacro:arg name="use_sim_time" default="true"/>
+  <xacro:arg name="laser_model" default="sick-571"/>
+  <xacro:arg name="namespace" default=""/>
+  <xacro:arg name="gazebo_version" default="classic"/>
+
+  <xacro:property name="use_sim_time" value="$(arg use_sim_time)"/>
+  <xacro:property name="laser_model" value="$(arg laser_model)"/>
+  <xacro:property name="namespace" value="$(arg namespace)"/>
+  <xacro:property name="gazebo_version" value="$(arg gazebo_version)"/>
+
+  <xacro:include filename="$(find pal_urdf_utils)/urdf/materials.urdf.xacro"/>
+  <xacro:include filename="$(find pal_urdf_utils)/urdf/deg_to_rad.urdf.xacro"/>
+  <xacro:include filename="$(find pmb2_description)/urdf/base/base_sensors.urdf.xacro"/>
+  <xacro:include filename="$(find mabi_description)/urdf/irb1600.urdf.xacro"/>
+  <xacro:include filename="$(find mabi_description)/ros2_control/mabi_ros2_control.xacro"/>
+
+  <xacro:base_sensors name="base" laser_model="${laser_model}" has_sonars="true" has_microphone="false"/>
+
+  <link name="abb_mount_link">
+    <inertial>
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+      <mass value="18.0"/>
+      <inertia ixx="0.20" ixy="0.0" ixz="0.0" iyy="0.20" iyz="0.0" izz="0.30"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.24" length="0.08"/>
+      </geometry>
+      <material name="DarkGrey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.24" length="0.08"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_link_to_abb_mount" type="fixed">
+    <parent link="base_link"/>
+    <child link="abb_mount_link"/>
+    <origin xyz="0 0 0.22" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_ballast_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="80.0"/>
+      <inertia ixx="1.4" ixy="0.0" ixz="0.0" iyy="1.4" iyz="0.0" izz="1.8"/>
+    </inertial>
+  </link>
+
+  <joint name="base_ballast_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_ballast_link"/>
+    <origin xyz="0 0 -0.03" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="abb_mount_to_IRB1600_base" type="fixed">
+    <parent link="abb_mount_link"/>
+    <child link="IRB1600_base"/>
+    <origin xyz="0 0 0.08" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:abb_irb1600_6_12/>
+  <xacro:mabi_ros2_control/>
+</robot>

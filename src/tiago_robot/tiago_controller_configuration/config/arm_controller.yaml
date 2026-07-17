@@ -2,64 +2,34 @@ arm_controller:
   ros__parameters:
     type: joint_trajectory_controller/JointTrajectoryController
     joints:
-      - arm_1_joint
-      - arm_2_joint
-      - arm_3_joint
-      - arm_4_joint
-      - arm_5_joint
-      - arm_6_joint
-      - arm_7_joint
+      - joint_1
+      - joint_2
+      - joint_3
+      - joint_4
+      - joint_5
+      - joint_6
     command_interfaces:
       - position
     state_interfaces:
       - position
+      - velocity
 
     gains:
-      arm_1_joint:
-        p: 0.0
-        i: 0.0
-        d: 0.0
-      arm_2_joint:
-        p: 0.0
-        i: 0.0
-        d: 0.0
-      arm_3_joint:
-        p: 0.0
-        i: 0.0
-        d: 0.0
-      arm_4_joint:
-        p: 0.0
-        i: 0.0
-        d: 0.0
-      arm_5_joint:
-        p: 0.0
-        i: 0.0
-        d: 0.0
-      arm_6_joint:
-        p: 0.0
-        i: 0.0
-        d: 0.0
-      arm_7_joint:
-        p: 0.0
-        i: 0.0
-        d: 0.0
+      joint_1: {p: 80.0, i: 0.0, d: 8.0}
+      joint_2: {p: 120.0, i: 0.0, d: 10.0}
+      joint_3: {p: 120.0, i: 0.0, d: 10.0}
+      joint_4: {p: 60.0, i: 0.0, d: 6.0}
+      joint_5: {p: 40.0, i: 0.0, d: 4.0}
+      joint_6: {p: 30.0, i: 0.0, d: 3.0}
 
     interpolate_from_desired_state: true
 
     constraints:
-      goal_time: 0.6
-      stopped_velocity_tolerance: 5.0
-      arm_1_joint:
-        goal: 0.02
-      arm_2_joint:
-        goal: 0.02
-      arm_3_joint:
-        goal: 0.02
-      arm_4_joint:
-        goal: 0.02
-      arm_5_joint:
-        goal: 0.02
-      arm_6_joint:
-        goal: 0.02
-      arm_7_joint:
-        goal: 0.02
+      goal_time: 1.0
+      stopped_velocity_tolerance: 0.05
+      joint_1: {goal: 0.02}
+      joint_2: {goal: 0.02}
+      joint_3: {goal: 0.02}
+      joint_4: {goal: 0.02}
+      joint_5: {goal: 0.02}
+      joint_6: {goal: 0.02}

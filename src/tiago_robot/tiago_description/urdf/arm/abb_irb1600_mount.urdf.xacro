@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find mabi_description)/urdf/irb1600.urdf.xacro"/>
+
+  <xacro:macro name="abb_irb1600_on_tiago_base" params="parent">
+    <link name="abb_mount_link">
+      <inertial>
+        <origin xyz="0 0 0.035" rpy="0 0 0"/>
+        <mass value="22.0"/>
+        <inertia ixx="0.26" ixy="0.0" ixz="0.0" iyy="0.26" iyz="0.0" izz="0.42"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0.035" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.24" length="0.07"/>
+        </geometry>
+        <material name="DarkGrey"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.035" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.24" length="0.07"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="base_link_to_abb_mount" type="fixed">
+      <parent link="${parent}"/>
+      <child link="abb_mount_link"/>
+      <origin xyz="0 0 0.22" rpy="0 0 0"/>
+    </joint>
+
+    <link name="base_ballast_link">
+      <inertial>
+        <!-- 中文备注：中心低位配重，用于抵消 ABB 机械臂带来的高重心和大惯性。 -->
+        <origin xyz="0 0 -0.055" rpy="0 0 0"/>
+        <mass value="75.0"/>
+        <inertia ixx="1.62" ixy="0.0" ixz="0.0" iyy="1.62" iyz="0.0" izz="2.13"/>
+      </inertial>
+    </link>
+
+    <joint name="base_ballast_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="base_ballast_link"/>
+      <origin xyz="0 0 -0.035" rpy="0 0 0"/>
+    </joint>
+
+    <xacro:macro name="abb_corner_ballast" params="name x y">
+      <link name="${name}_link">
+        <inertial>
+          <!-- 中文备注：四角低位惯性配重，不带视觉和碰撞体，避免增加额外地面接触点。 -->
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <mass value="5.0"/>
+          <inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+        </inertial>
+      </link>
+      <joint name="${name}_joint" type="fixed">
+        <parent link="${parent}"/>
+        <child link="${name}_link"/>
+        <origin xyz="${x} ${y} -0.13" rpy="0 0 0"/>
+      </joint>
+    </xacro:macro>
+
+    <xacro:abb_corner_ballast name="base_ballast_front_left" x="0.23" y="0.17"/>
+    <xacro:abb_corner_ballast name="base_ballast_front_right" x="0.23" y="-0.17"/>
+    <xacro:abb_corner_ballast name="base_ballast_back_left" x="-0.23" y="0.17"/>
+    <xacro:abb_corner_ballast name="base_ballast_back_right" x="-0.23" y="-0.17"/>
+
+    <joint name="abb_mount_to_IRB1600_base" type="fixed">
+      <parent link="abb_mount_link"/>
+      <child link="IRB1600_base"/>
+      <origin xyz="0 0 0.07" rpy="0 0 0"/>
+    </joint>
+
+    <xacro:abb_irb1600_6_12/>
+
+    <gazebo reference="abb_mount_link">
+      <material>Gazebo/DarkGrey</material>
+      <mu1>0.8</mu1>
+      <mu2>0.8</mu2>
+    </gazebo>
+  </xacro:macro>
+
+</robot>

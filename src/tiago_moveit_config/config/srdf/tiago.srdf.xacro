@@ -11,8 +11,8 @@
     <!-- pmb2, omni_base -->
     <xacro:arg name="base_type" default="pmb2"/>
 
-    <!-- no-arm, tiago-arm -->
-    <xacro:arg name="arm_type" default="tiago-arm"/>
+    <!-- no-arm, tiago-arm, mabi-abb -->
+    <xacro:arg name="arm_type" default="mabi-abb"/>
 
     <!-- no-ft-sensor, schunk-ft -->
     <xacro:arg name="ft_sensor" default="schunk-ft"/>
@@ -32,6 +32,8 @@
     <xacro:property name="has_ft_sensor" value="${ft_sensor != 'no-ft-sensor'}"/>
     <xacro:property name="robot" value="tiago"/>
     <xacro:property name="has_arm" value="${arm_type != 'no-arm'}"/>
+    <xacro:property name="has_abb_arm" value="${arm_type == 'mabi-abb'}"/>
+    <xacro:property name="has_tiago_arm" value="${arm_type == 'tiago-arm'}"/>
 
     <!-- This arg is needed to pass no-ee instead of no-end-effector -->
     <xacro:property name="end_effector_arg" value="${end_effector}"/>
@@ -52,7 +54,46 @@
     <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
     <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
     <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
-    <xacro:if value="${has_arm}">
+    <xacro:if value="${has_abb_arm}">
+        <group name="arm">
+            <chain base_link="IRB1600_base" tip_link="tool0"/>
+        </group>
+
+        <group name="tool">
+            <link name="tool0"/>
+        </group>
+
+        <group_state name="home" group="arm">
+            <joint name="joint_1" value="0.0"/>
+            <joint name="joint_2" value="0.0"/>
+            <joint name="joint_3" value="0.0"/>
+            <joint name="joint_4" value="0.0"/>
+            <joint name="joint_5" value="0.0"/>
+            <joint name="joint_6" value="0.0"/>
+        </group_state>
+
+        <end_effector name="tool" parent_link="flange" group="tool" parent_group="arm"/>
+
+        <disable_collisions link1="IRB1600_base" link2="abb_mount_link" reason="Adjacent"/>
+        <disable_collisions link1="IRB1600_base" link2="base_link" reason="Mounted"/>
+        <disable_collisions link1="IRB1600_base" link2="base_antenna_left_link" reason="Mounted"/>
+        <disable_collisions link1="IRB1600_base" link2="base_antenna_right_link" reason="Mounted"/>
+        <disable_collisions link1="IRB1600_base" link2="link_1" reason="Adjacent"/>
+        <disable_collisions link1="abb_mount_link" link2="base_antenna_left_link" reason="Mounted"/>
+        <disable_collisions link1="abb_mount_link" link2="base_antenna_right_link" reason="Mounted"/>
+        <disable_collisions link1="base_link" link2="base_antenna_left_link" reason="Adjacent"/>
+        <disable_collisions link1="base_link" link2="base_antenna_right_link" reason="Adjacent"/>
+        <disable_collisions link1="base_link" link2="base_laser_link" reason="Adjacent"/>
+        <disable_collisions link1="link_1" link2="link_2" reason="Adjacent"/>
+        <disable_collisions link1="link_2" link2="link_3" reason="Adjacent"/>
+        <disable_collisions link1="link_3" link2="link_4" reason="Adjacent"/>
+        <disable_collisions link1="link_4" link2="link_5" reason="Adjacent"/>
+        <disable_collisions link1="link_5" link2="link_6" reason="Adjacent"/>
+        <disable_collisions link1="link_6" link2="flange" reason="Adjacent"/>
+        <disable_collisions link1="flange" link2="tool0" reason="Adjacent"/>
+    </xacro:if>
+
+    <xacro:if value="${has_tiago_arm}">
 
         <!-- Arm group -->
         <group name="arm">

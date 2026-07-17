@@ -89,6 +89,7 @@ def declare_actions(
                 ),
             )
         ],
+        condition=LaunchConfigurationNotEquals("arm_type", "mabi-abb"),
     )
 
     launch_description.add_action(torso_controller)
@@ -104,6 +105,7 @@ def declare_actions(
             )
         ],
         forwarding=False,
+        condition=LaunchConfigurationNotEquals("arm_type", "mabi-abb"),
     )
 
     launch_description.add_action(head_controller)
@@ -133,7 +135,9 @@ def declare_actions(
                     LaunchConfiguration("is_public_sim"),
                     "' == 'True' or '",
                     LaunchConfiguration("arm_type"),
-                    "' == 'no-arm'",
+                    "' == 'no-arm' or '",
+                    LaunchConfiguration("arm_type"),
+                    "' == 'mabi-abb'",
                 ]
             )
         ),
@@ -158,6 +162,8 @@ def declare_actions(
                     "'",
                     LaunchConfiguration("arm_type"),
                     "' != 'no-arm' and '",
+                    LaunchConfiguration("arm_type"),
+                    "' != 'mabi-abb' and '",
                     LaunchConfiguration("ft_sensor"),
                     "' != 'no-ft-sensor'",
                 ]
@@ -217,7 +223,9 @@ def configure_end_effector(context, *args, **kwargs):
                 [
                     "'",
                     LaunchConfiguration("arm_type"),
-                    "' != 'no-arm'",
+                    "' != 'no-arm' and '",
+                    LaunchConfiguration("arm_type"),
+                    "' != 'mabi-abb'",
                 ]
             )
         ),

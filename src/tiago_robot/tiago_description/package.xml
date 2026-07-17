@@ -31,6 +31,7 @@
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>launch_pal</exec_depend>
+  <exec_depend>mabi_description</exec_depend>
   <exec_depend>launch_param_builder</exec_depend>
   <exec_depend>pal_urdf_utils</exec_depend>
 

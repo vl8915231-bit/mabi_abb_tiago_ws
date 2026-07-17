@@ -14,6 +14,7 @@
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
+from launch.conditions import LaunchConfigurationNotEquals
 
 from launch_pal.include_utils import include_scoped_launch_py_description
 from launch_pal.arg_utils import LaunchArgumentsBase
@@ -86,6 +87,7 @@ def declare_actions(
             "ft_sensor": launch_args.ft_sensor,
             "use_sim_time": launch_args.use_sim_time,
         },
+        condition=LaunchConfigurationNotEquals("arm_type", "mabi-abb"),
     )
 
     launch_description.add_action(play_motion2)

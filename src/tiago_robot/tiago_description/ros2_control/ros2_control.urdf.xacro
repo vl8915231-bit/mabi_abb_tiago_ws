@@ -23,8 +23,16 @@
   <xacro:include filename="$(find ${base_type}_description)/urdf/wheels/wheel.ros2_control.xacro" />
   <xacro:include filename="${eye_hand_calibration_dir}/eye_hand_calibration.urdf.xacro" />
 
+  <xacro:macro name="abb_arm_ros2_control_joint" params="name">
+    <joint name="${name}">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
   <!-- Arm, Wrist, FT, EE -->
-  <xacro:if value="${has_arm}">
+  <xacro:if value="${has_tiago_arm}">
 
     <!-- Arm -->
     <xacro:include filename="$(find tiago_description)/urdf/arm/arm.ros2_control.xacro" />
@@ -102,10 +110,12 @@
       </xacro:if>
 
       <!-- Torso -->
-      <xacro:ros2_control_torso name="torso_lift" reduction="1.0" />
+      <xacro:if value="${not has_abb_arm}">
+        <xacro:ros2_control_torso name="torso_lift" reduction="1.0" />
+      </xacro:if>
 
       <!-- Arm, Wrist, FT, EE -->
-      <xacro:if value="${has_arm}">
+      <xacro:if value="${has_tiago_arm}">
 
         <!-- Arm -->
         <xacro:ros2_control_arm name="arm_1" reduction="1.0" offset="${arm_1_joint_offset}" />
@@ -139,9 +149,21 @@
 
       </xacro:if>
 
+      <!-- ABB arm -->
+      <xacro:if value="${has_abb_arm}">
+        <xacro:abb_arm_ros2_control_joint name="joint_1"/>
+        <xacro:abb_arm_ros2_control_joint name="joint_2"/>
+        <xacro:abb_arm_ros2_control_joint name="joint_3"/>
+        <xacro:abb_arm_ros2_control_joint name="joint_4"/>
+        <xacro:abb_arm_ros2_control_joint name="joint_5"/>
+        <xacro:abb_arm_ros2_control_joint name="joint_6"/>
+      </xacro:if>
+
       <!-- Head -->
-      <xacro:ros2_control_head name="head_1" reduction="1.0" offset="${head_1_joint_offset}" />
-      <xacro:ros2_control_head name="head_2" reduction="1.0" offset="${head_2_joint_offset}" />
+      <xacro:if value="${not has_abb_arm}">
+        <xacro:ros2_control_head name="head_1" reduction="1.0" offset="${head_1_joint_offset}" />
+        <xacro:ros2_control_head name="head_2" reduction="1.0" offset="${head_2_joint_offset}" />
+      </xacro:if>
 
     </ros2_control>
 

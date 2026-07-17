@@ -1,0 +1,11 @@
+/controller_manager:
+  ros__parameters:
+    update_rate: 100
+    use_sim_time: true
+
+gazebo_ros2_control:
+  ros__parameters:
+    pid_gains:
+      velocity:
+        wheel_left_joint: {kp: 120.0, ki: 8.0, kd: 2.0, max_integral_error: 40.0}
+        wheel_right_joint: {kp: 120.0, ki: 8.0, kd: 2.0, max_integral_error: 40.0}

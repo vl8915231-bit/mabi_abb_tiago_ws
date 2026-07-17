@@ -86,7 +86,7 @@ def start_gazebo(context, *args, **kwargs):
     gzclient = read_launch_argument('gzclient', context)
     gazebo_version = read_launch_argument('gazebo_version', context)
 
-    packages = ['tiago_description', 'pmb2_description',
+    packages = ['tiago_description', 'mabi_description', 'pmb2_description',
                 'pal_hey5_description', 'pal_gripper_description',
                 'pal_robotiq_description', 'omni_base_description',
                 'pal_urdf_utils']
@@ -114,7 +114,6 @@ def start_gazebo(context, *args, **kwargs):
             "gzclient": gzclient,
             'gazebo_version': gazebo_version,
         },
-        condition=UnlessNodeRunning("gazebo")
     )
 
     return [gazebo]

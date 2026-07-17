@@ -98,6 +98,9 @@ def start_gazebo_classic(context, *args, **kwargs):
     # Start the gazebo classic Gui.
     start_gazebo_classic_client_cmd = ExecuteProcess(
         cmd=['gzclient'], output='screen',
+        additional_env={
+            'QT_QPA_PLATFORM': environ.get('QT_QPA_PLATFORM', 'xcb'),
+        },
         condition=IfCondition(LaunchConfiguration('gzclient'))
     )
 

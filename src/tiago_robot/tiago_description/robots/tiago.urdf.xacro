@@ -38,8 +38,8 @@
   <!-- false, true -->
   <xacro:arg name="has_screen" default="false"/>
 
-  <!-- no-arm, tiago-arm -->
-  <xacro:arg name="arm_type" default="tiago-arm"/>
+  <!-- no-arm, tiago-arm, mabi-abb -->
+  <xacro:arg name="arm_type" default="mabi-abb"/>
 
   <!-- no-ft-sensor, schunk-ft -->
   <xacro:arg name="ft_sensor" default="schunk-ft"/>
@@ -95,7 +95,7 @@
   <xacro:if value="${laser_model not in ['no-laser', 'sick-551', 'sick-561', 'sick-571', 'hokuyo']}">
     <xacro:wrong_laser_model/>
   </xacro:if>
-  <xacro:if value="${arm_type not in ['no-arm', 'tiago-arm']}">
+  <xacro:if value="${arm_type not in ['no-arm', 'tiago-arm', 'mabi-abb']}">
     <xacro:wrong_arm/>
   </xacro:if>
   <xacro:if value="${ft_sensor not in ['no-ft-sensor', 'schunk-ft']}">
@@ -113,6 +113,8 @@
 
   <!-- HW configuration helpers-->
   <xacro:property name="has_arm" value="${arm_type != 'no-arm'}"/>
+  <xacro:property name="has_tiago_arm" value="${arm_type == 'tiago-arm'}"/>
+  <xacro:property name="has_abb_arm" value="${arm_type == 'mabi-abb'}"/>
   <xacro:property name="has_ft_sensor" value="${ft_sensor != 'no-ft-sensor'}"/>
   <xacro:property name="has_end_effector" value="${end_effector != 'no-end-effector'}"/>
   <xacro:property name="end_effector_link" value="${'wrist_ft_tool_link' if has_ft_sensor else 'arm_tool_link'}"/>
@@ -146,8 +148,11 @@
   <!-- Torso -->
   <xacro:include filename="$(find tiago_description)/urdf/torso/torso.urdf.xacro" />
 
+  <!-- ABB adapter -->
+  <xacro:include filename="$(find tiago_description)/urdf/arm/abb_irb1600_mount.urdf.xacro" />
+
   <!-- Arm, FT, EE -->
-  <xacro:if value="${has_arm}">
+  <xacro:if value="${has_tiago_arm}">
 
     <!-- Arm -->
     <xacro:include filename="$(find tiago_description)/urdf/arm/arm.urdf.xacro" />
@@ -184,6 +189,7 @@
   </xacro:if>
 
   <!-- Torso -->
+  <xacro:if value="${not has_abb_arm}">
   <xacro:tiago_torso name="torso" parent="base_link" has_screen="${has_screen}">
     <xacro:if value="${base_type == 'pmb2'}">
       <origin rpy="0 0 0" xyz="-0.062 0.0 0.193" />
@@ -192,9 +198,10 @@
       <origin rpy="0 0 0" xyz="-0.062 0.0 0.215" />
     </xacro:if>
   </xacro:tiago_torso>
+  </xacro:if>
 
   <!-- Arm, FT, EE -->
-  <xacro:if value="${has_arm}">
+  <xacro:if value="${has_tiago_arm}">
 
     <!-- Arm -->
     <xacro:tiago_arm name="arm" parent="torso_lift_link" wrist_model="${wrist_model}" has_ft_sensor="${has_ft_sensor}" reflect="1" tiago_dual="-1">
@@ -213,8 +220,15 @@
 
   </xacro:if>
 
+  <!-- ABB arm mounted directly on the PMB2/TIAGo base top center. -->
+  <xacro:if value="${has_abb_arm}">
+    <xacro:abb_irb1600_on_tiago_base parent="base_link"/>
+  </xacro:if>
+
   <!-- Head -->
-  <xacro:head name="head" parent="torso_lift_link"/>
+  <xacro:if value="${not has_abb_arm}">
+    <xacro:head name="head" parent="torso_lift_link"/>
+  </xacro:if>
 
   <!-- ROS 2 Control -->
   <xacro:tiago_ros2_control />

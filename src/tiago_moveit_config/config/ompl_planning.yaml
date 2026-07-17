@@ -110,5 +110,5 @@ arm:
     - SPARSkConfigDefault
     - SPARStwokConfigDefault
     - TrajOptDefault
-  projection_evaluator: joints(arm_1_joint, arm_2_joint)
+  projection_evaluator: joints(joint_1, joint_2)
   longest_valid_segment_fraction: 0.01

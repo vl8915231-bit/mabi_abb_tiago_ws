@@ -1,5 +1,18 @@
 # TIAGo Base (or PMB2)
 
+## MABI ABB 底盘物理中文备注
+
+当前工作区中的 PMB2 底盘参数已针对 ABB IRB1600 机械臂承载场景调整。主要目标是在机械臂快速、大幅运动时减少 Gazebo 中的被动滑移，同时保留底盘正常前进、后退和转向能力。
+
+关键文件：
+
+- 底盘主体惯量：`pmb2_description/urdf/base/base.urdf.xacro`
+- 驱动轮接触参数：`pmb2_description/urdf/wheels/wheel.gazebo.xacro`
+- 驱动轮关节阻尼：`pmb2_description/urdf/wheels/wheel.urdf.xacro`
+- 脚轮低摩擦参数：`pmb2_description/urdf/wheels/caster.gazebo.xacro`
+
+完整调参记录见工作区根目录 `TIAGO_BASE_ANALYSIS.md`。
+
 ![TIAGo Autonomous Mobile Base/ PMB2](pmb2_robot/images/tiago_base.png)
 
 TIAGo Base is a compact Autonomous Mobile Robot (AMR) designed for quick setup, efficient management, and fleet coordination, offering a high degree of customization to meet specific requirements.

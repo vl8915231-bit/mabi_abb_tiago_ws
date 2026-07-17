@@ -66,10 +66,11 @@
 
     <physics type="ode">
       <gravity>0.000000 0.000000 -9.810000</gravity>
+      <!-- 中文备注：提高 ODE 求解精度，减少重机械臂快速运动时的接触求解误差和底盘微滑。 -->
       <ode>
         <solver>
           <type>quick</type>
-          <iters>20</iters>
+          <iters>100</iters>
           <sor>1.000000</sor>
         </solver>
         <constraints>
@@ -79,8 +80,8 @@
           <contact_surface_layer>0.000000</contact_surface_layer>
         </constraints>
       </ode>
-      <real_time_update_rate>1000.000000</real_time_update_rate>
-      <max_step_size>0.001000</max_step_size>
+      <real_time_update_rate>2000.000000</real_time_update_rate>
+      <max_step_size>0.000500</max_step_size>
       <real_time_factor>1.000000</real_time_factor>
       <max_contacts>20</max_contacts>
     </physics>

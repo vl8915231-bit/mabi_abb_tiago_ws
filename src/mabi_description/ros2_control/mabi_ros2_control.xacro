@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="$(find pmb2_description)/urdf/wheels/wheel.ros2_control.xacro"/>
+
+  <xacro:macro name="mabi_arm_ros2_control_joint" params="name">
+    <joint name="${name}">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <transmission name="${name}_trans">
+      <plugin>transmission_interface/SimpleTransmission</plugin>
+      <actuator name="${name}_actuator" role="actuator1"/>
+      <joint name="${name}" role="joint1">
+        <mechanical_reduction>1.0</mechanical_reduction>
+      </joint>
+    </transmission>
+  </xacro:macro>
+
+  <xacro:macro name="mabi_ros2_control">
+    <xacro:if value="${use_sim_time}">
+      <gazebo>
+        <xacro:if value="${gazebo_version == 'classic'}">
+          <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+            <ros>
+              <namespace>${namespace}</namespace>
+              <remapping>/tf:=tf</remapping>
+              <remapping>/tf_static:=tf_static</remapping>
+            </ros>
+            <parameters>$(find mabi_description)/ros2_control/gazebo_controller_manager_cfg.yaml</parameters>
+          </plugin>
+        </xacro:if>
+      </gazebo>
+    </xacro:if>
+
+    <ros2_control name="ros2_control_mabi_system" type="system">
+      <hardware>
+        <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+      </hardware>
+
+      <xacro:ros2_control_wheel side="right"/>
+      <xacro:ros2_control_wheel side="left"/>
+
+      <xacro:mabi_arm_ros2_control_joint name="joint_1"/>
+      <xacro:mabi_arm_ros2_control_joint name="joint_2"/>
+      <xacro:mabi_arm_ros2_control_joint name="joint_3"/>
+      <xacro:mabi_arm_ros2_control_joint name="joint_4"/>
+      <xacro:mabi_arm_ros2_control_joint name="joint_5"/>
+      <xacro:mabi_arm_ros2_control_joint name="joint_6"/>
+    </ros2_control>
+  </xacro:macro>
+</robot>
